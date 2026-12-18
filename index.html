@@ -47,8 +47,7 @@ function renderSellerInbox(){const box=document.querySelector('#sellerInbox');if
   }
   function fromRow(row){
     const p=row.profiles||{}; const photos=Array.isArray(row.photo_urls)?row.photo_urls:[];
-    return {id:row.id,sellerId:row.seller_id,name:row.title,cat:row.category,grade:row.condition,price:'
-+Number(row.price).toFixed(2),quantity:Number(row.quantity)||1,description:row.description||'',photos,photo:photos[0]||'',seller:p.username?'@'+p.username.replace(/^@/,''):p.display_name||'Collector',tag:'COMMUNITY LISTING',bg:'v1',views:Number(row.views)||0,offers:0};
+    return {id:row.id,sellerId:row.seller_id,name:row.title,cat:row.category,grade:row.condition,price:String.fromCharCode(36)+Number(row.price).toFixed(2),quantity:Number(row.quantity)||1,description:row.description||'',photos,photo:photos[0]||'',seller:p.username?'@'+p.username.replace(/^@/,''):p.display_name||'Collector',tag:'COMMUNITY LISTING',bg:'v1',views:Number(row.views)||0,offers:0};
   }
   async function loadSharedListings(){
     const {data,error}=await sharedDb.from('listings').select('id,seller_id,title,category,condition,price,quantity,description,photo_urls,status,views,profiles(username,display_name,avatar_url)').eq('status','active').order('created_at',{ascending:false});
